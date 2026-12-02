@@ -33,6 +33,32 @@ Minimal [Next.js](https://nextjs.org) (App Router) app with [Supabase Auth](http
 
    Open [http://localhost:3000](http://localhost:3000).
 
+## Database Setup
+
+This repository contains database migrations and seed data for the book store under the `supabase/` directory.
+
+### Applying Migrations and Seed Data
+
+**Option 1: Using Supabase CLI (Recommended)**
+If you have the Supabase CLI installed, you can apply migrations and seed data by running:
+```bash
+supabase db reset
+```
+
+**Option 2: Using the Supabase SQL Editor**
+1. Copy the contents of the migration file `supabase/migrations/20240201000000_book_store.sql` and run it in the Supabase SQL Editor.
+2. Copy the contents of `supabase/seed.sql` and run it in the SQL Editor to populate sample books and categories.
+
+### Making a User an Admin
+By default, all authenticated users receive the `customer` role. The `role` column in the `public.profiles` table governs access.
+To make a user an admin, run the following SQL command in your Supabase SQL Editor:
+```sql
+UPDATE public.profiles
+SET role = 'admin'
+WHERE id = 'your-user-uuid';
+```
+*(Replace `'your-user-uuid'` with the user's ID from the `auth.users` table.)*
+
 ## TLS errors: `unable to get local issuer certificate`
 
 If the dev terminal shows **`TypeError: fetch failed`** with cause **`unable to get local issuer certificate`** / **`UNABLE_TO_GET_ISSUER_CERT_LOCALLY`**, Node cannot verify HTTPS to your Supabase URL (layout and middleware call Supabase on the server). Static routes may still return **200** while session refresh / `getUser()` fail.
